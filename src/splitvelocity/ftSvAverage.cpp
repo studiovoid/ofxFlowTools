@@ -72,8 +72,14 @@ namespace flowTools {
 		meanMagnitude = totalMagnitude / pixelCount;
 		
 		std::vector<float> diff(magnitudes.size());
-		std::transform(magnitudes.begin(), magnitudes.end(), diff.begin(),
-					   std::bind2nd(std::minus<float>(), meanMagnitude));
+		std::transform(
+			magnitudes.begin(),
+			magnitudes.end(),
+			diff.begin(),
+			[this](float x) {
+				return x - meanMagnitude;
+			});
+
 		float sq_sum = std::inner_product(diff.begin(), diff.end(), diff.begin(), 0.0);
 		stdevMagnitude = std::sqrt(sq_sum / magnitudes.size());
 		
