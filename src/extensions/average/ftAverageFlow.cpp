@@ -183,7 +183,7 @@ namespace flowTools {
 	void ftAverageFlow::getMeanStDev(vector<float> &_v, float &_mean, float &_stDev) {
 		float mean = accumulate(_v.begin(), _v.end(), 0.0) / (float)_v.size();
 		std::vector<float> diff(_v.size());
-		//std::transform(_v.begin(), _v.end(), diff.begin(), std::bind2nd(std::minus<float>(), mean));
+		std::transform(_v.begin(), _v.end(), diff.begin(), [mean](float x) { return x - mean; });
 		float sq_sum = std::inner_product(diff.begin(), diff.end(), diff.begin(), 0.0);
 		float stDev = std::sqrt(sq_sum / _v.size());
 		
