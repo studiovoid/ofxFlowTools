@@ -85,10 +85,11 @@ namespace flowTools {
 	ofTexture& ftDrawMouseForces::getTextureReference(int _index) {
 		if (_index < 0 || _index >= numDrawForces) {
 			ofLogError("ftDrawMouseForces::getTexture: index out of range");
+			static ofTexture empty;
+			return empty;
 		}
 		else
 			return drawForces[_index].getTexture();
-		
 	}
 	
 	//--------------------------------------------------------------
